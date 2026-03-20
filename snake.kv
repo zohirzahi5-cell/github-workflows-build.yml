@@ -1,0 +1,41 @@
+#:kivy 1.0.9
+
+<SnakePart>:
+    canvas:
+        Color:
+            rgba: 0, 1, 0, 1 # لون أخضر للثعبان
+        Rectangle:
+            pos: self.pos
+            size: self.size
+
+<GameWidget>:
+    snake: snake_id
+    food: food_id
+    
+    canvas:
+        Color:
+            rgba: 0, 0, 0, 1 # خلفية سوداء
+        Rectangle:
+            pos: self.pos
+            size: self.size
+            
+    SnakePart:
+        id: snake_id
+        size: 20, 20
+        pos: 0, 0
+        
+    Widget:
+        id: food_id
+        size: 20, 20
+        canvas:
+            Color:
+                rgba: 1, 0, 0, 1 # طعام أحمر
+            Rectangle:
+                pos: self.pos
+                size: self.size
+                
+    Label:
+        font_size: 30
+        center_x: root.width / 2
+        top: root.top - 20
+        text: "Score: " + str(root.score)
